@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autodiagnóstico: ¿Qué tan ordenado está tu negocio? | FLOR · Negocios en Orden</title>
+  <meta name="description" content="Autodiagnóstico interactivo gratuito de 2 minutos para descubrir tu nivel de orden y saber por dónde empezar hoy — por FLOR | Negocios en Orden." />
+  <meta property="og:title" content="Autodiagnóstico: ¿Qué tan ordenado está tu negocio?" />
+  <meta property="og:description" content="Respondé 4 preguntas reales y descubrí al instante qué nivel de orden tiene tu negocio y cuál es tu prioridad #1." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1EA;
+      --surface: #FCF9F5;
+      --surface-alt: #EFE7DC;
+      --border: #E5D9CA;
+      --text: #2D2420;
+      --text-muted: #6C5E56;
+      --terracotta: #C46D53;
+      --terracotta-dark: #A9573F;
+      --terracotta-soft: #F5E5DF;
+      --amber: #C48B45;
+      --amber-soft: #F7EFE2;
+      --sage: #6E826B;
+      --sage-soft: #E9EFE8;
+      --rose: #B47A7D;
+      --shadow-sm: 0 2px 10px rgba(45, 36, 20, 0.05);
+      --shadow-md: 0 10px 30px rgba(45, 36, 20, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    /* Sticky Progress Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 234, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracotta), var(--sage));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 26px 18px 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--terracotta), var(--rose), var(--sage));
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 5.2vw, 2.35rem);
+      line-height: 1.18;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.87rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-note span.icon {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    /* Pillar Question Cards */
+    .pillar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pillar.needs-answer {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(196, 109, 83, 0.16);
+    }
+
+    .pillar-header {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .pillar-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .pillar-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .pillar-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pillar-question {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-left: 2px;
+    }
+
+    .pillar-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .pillar-badge.answered-0 {
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+    }
+
+    .pillar-badge.answered-1 {
+      background: var(--amber-soft);
+      color: #9A6728;
+    }
+
+    .pillar-badge.answered-2 {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Radio Option Cards */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .option-item.selected-0 {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    .option-item.selected-1 {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .option-item.selected-2 {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    .option-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .custom-radio {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 2px solid #C8B9AA;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .custom-radio::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: transparent;
+      transform: scale(0.4);
+      transition: all 0.2s ease;
+    }
+
+    .option-item.selected-0 .custom-radio {
+      border-color: var(--terracotta);
+    }
+    .option-item.selected-0 .custom-radio::after {
+      background: var(--terracotta);
+      transform: scale(1);
+    }
+
+    .option-item.selected-1 .custom-radio {
+      border-color: var(--amber);
+    }
+    .option-item.selected-1 .custom-radio::after {
+      background: var(--amber);
+      transform: scale(1);
+    }
+
+    .option-item.selected-2 .custom-radio {
+      border-color: var(--sage);
+    }
+    .option-item.selected-2 .custom-radio::after {
+      background: var(--sage);
+      transform: scale(1);
+    }
+
+    .option-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Action Bar */
+    .evaluate-wrap {
+      margin: 24px 0 18px;
+      text-align: center;
+    }
+
+    .validation-msg {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terracotta-dark);
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .validation-msg.visible {
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 16px 22px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(196, 109, 83, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Result Section */
+    .result-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+      margin-top: 22px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-ring {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--terracotta-soft);
+      border: 4px solid var(--terracotta);
+      margin-bottom: 14px;
+    }
+
+    .score-ring.level-mid {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .score-ring.level-high {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .score-number {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .score-total {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .result-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .result-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Pillar Breakdown */
+    .breakdown {
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 20px 0;
+    }
+
+    .breakdown-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .status-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-tag.s0 {
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+    }
+
+    .status-tag.s1 {
+      background: var(--amber-soft);
+      color: #9A6728;
+    }
+
+    .status-tag.s2 {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .bar-val {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bar-val.s0 { background: var(--terracotta); }
+    .bar-val.s1 { background: var(--amber); }
+    .bar-val.s2 { background: var(--sage); }
+
+    .priority-box {
+      background: var(--terracotta-soft);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .priority-box strong {
+      color: var(--terracotta-dark);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .cta-box h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .cta-box p {
+      font-size: 0.9rem;
+      opacity: 0.94;
+      margin-bottom: 16px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--terracotta-dark);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .secondary-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--terracotta);
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--terracotta-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      .topbar, .evaluate-wrap, .secondary-actions, .cta-actions, .toast {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .pillar, .hero, .result-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">FLOR | Negocios en Orden</div>
+      <div class="progress-wrap" aria-label="Progreso del autodiagnóstico">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">0 / 4</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">✨ Autodiagnóstico gratuito · 2 minutos</div>
+      <h1>¿Qué tan ordenado está tu negocio hoy?</h1>
+      <p class="hero-sub">
+        Elegí con total honestidad la opción que mejor refleja tu realidad actual en cada área y descubrí dónde estás perdiendo tiempo y plata — y por dónde empezar hoy.
+      </p>
+      <div class="hero-note">
+        <span class="icon">👇</span>
+        <span><strong>Elegí 1 opción por bloque</strong> (desde caos total hasta orden digital). No hay respuestas malas: cuanto más sincera seas, más útil va a ser tu resultado.</span>
+      </div>
+    </section>
+
+    <form id="quizForm" onsubmit="return false;">
+      <!-- Bloque 1 -->
+      <section class="pillar" id="section-numeros">
+        <div class="pillar-header">
+          <div class="pillar-top">
+            <div class="pillar-title-group">
+              <span class="pillar-num">01.</span>
+              <h2 class="pillar-title">Números y Finanzas</h2>
+            </div>
+            <span class="pillar-badge" id="badge-numeros">Pendiente</span>
+          </div>
+          <p class="pillar-question">¿Cómo manejás la plata y las cuentas de tu negocio hoy?</p>
+        </div>
+        <div class="option-list">
+          <label class="option-item">
+            <input type="radio" name="numeros" value="0" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Un caos total: mezclo mis gastos personales con los del negocio y a fin de mes no sé cuánto gané realmente.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="numeros" value="1" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Anoto ventas y gastos en un cuaderno o planilla suelta, pero me cuesta tener el número real actualizado.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="numeros" value="2" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Tengo mis cuentas separadas, precios al día y sé con claridad cuánto entra, sale y me queda de ganancia.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Bloque 2 -->
+      <section class="pillar" id="section-pedidos">
+        <div class="pillar-header">
+          <div class="pillar-top">
+            <div class="pillar-title-group">
+              <span class="pillar-num">02.</span>
+              <h2 class="pillar-title">Pedidos, Stock y Cobros</h2>
+            </div>
+            <span class="pillar-badge" id="badge-pedidos">Pendiente</span>
+          </div>
+          <p class="pillar-question">¿Dónde registrás el día a día de tus ventas, entregas y cobranzas?</p>
+        </div>
+        <div class="option-list">
+          <label class="option-item">
+            <input type="radio" name="pedidos" value="0" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Todo repartido entre chats de WhatsApp, papelitos y mi memoria; a veces se me pierden pedidos o cobros.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="pedidos" value="1" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Llevo un control manual, pero igual pierdo mucho tiempo contando stock o revisando quién me debe.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="pedidos" value="2" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Pedidos, stock, entregas y cobros están centralizados en un solo lugar claro y actualizado.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Bloque 3 -->
+      <section class="pillar" id="section-clientes">
+        <div class="pillar-header">
+          <div class="pillar-top">
+            <div class="pillar-title-group">
+              <span class="pillar-num">03.</span>
+              <h2 class="pillar-title">Clientes y Seguimiento</h2>
+            </div>
+            <span class="pillar-badge" id="badge-clientes">Pendiente</span>
+          </div>
+          <p class="pillar-question">¿Cómo organizás tus consultas y el seguimiento de tus clientes?</p>
+        </div>
+        <div class="option-list">
+          <label class="option-item">
+            <input type="radio" name="clientes" value="0" />
+            <span class="custom-radio"></span>
+            <span class="option-text">No tengo registro de clientes, respondo todo a las corridas y si alguien deja de comprar ni me entero.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="clientes" value="1" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Me acuerdo de memoria o buscando chats viejos, y me lleva horas responder siempre las mismas consultas.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="clientes" value="2" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Tengo mi base de clientes ordenada, respuestas ágiles y un paso a paso claro en cada venta.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Bloque 4 -->
+      <section class="pillar" id="section-tiempo">
+        <div class="pillar-header">
+          <div class="pillar-top">
+            <div class="pillar-title-group">
+              <span class="pillar-num">04.</span>
+              <h2 class="pillar-title">Tiempo y Digitalización</h2>
+            </div>
+            <span class="pillar-badge" id="badge-tiempo">Pendiente</span>
+          </div>
+          <p class="pillar-question">¿Cómo se siente tu semana manejando el negocio?</p>
+        </div>
+        <div class="option-list">
+          <label class="option-item">
+            <input type="radio" name="tiempo" value="0" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Vivo apagando incendios todo el día; si me tomo un día libre, el negocio se frena o entra en caos total.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="tiempo" value="1" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Cumplo con lo urgente, pero hago demasiadas tareas manuales y casi no me queda tiempo para planificar.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="tiempo" value="2" />
+            <span class="custom-radio"></span>
+            <span class="option-text">Uso herramientas simples (sistemas o IA) que me ahorran trabajo manual y tengo tiempo para crecer y descansar.</span>
+          </label>
+        </div>
+      </section>
+    </form>
+
+    <div class="evaluate-wrap">
+      <div class="validation-msg" id="validationMsg">Elegí una opción en los 4 bloques para ver tu diagnóstico completo 👇</div>
+      <button type="button" class="btn-primary" id="showResultBtn">
+        ✨ Ver mi resultado y diagnóstico
+      </button>
+    </div>
+
+    <!-- Resultado dinámico -->
+    <section class="result-card" id="resultCard" hidden>
+      <div class="result-header">
+        <div class="score-ring" id="scoreRing">
+          <span class="score-number" id="scoreNumber">0%</span>
+          <span class="score-total">nivel de orden</span>
+        </div>
+        <div class="result-kicker" id="resultKicker">Tu nivel actual</div>
+        <h2 class="result-title" id="resultTitle">Modo "Apagando Incendios"</h2>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-title">Tu mapa por área</div>
+        <div id="breakdownBars"></div>
+      </div>
+
+      <div class="priority-box" id="priorityBox"></div>
+
+      <div class="cta-box">
+        <h3>¿Querés ordenar tu negocio sin complicarte?</h3>
+        <p>Mandame tu resultado y vemos juntas qué asesoría o sistema simple te devuelve tiempo y claridad.</p>
+        <div class="cta-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-white" id="whatsappBtn">
+            📲 Enviar mi resultado a Flor por WhatsApp
+          </a>
+          <a href="https://www.instagram.com/negociosenorden.ok/" target="_blank" rel="noopener noreferrer" class="btn-outline-light" id="igBtn">
+            ✍️ Escribir "ORDEN" en @negociosenorden.ok
+          </a>
+        </div>
+      </div>
+
+      <div class="secondary-actions">
+        <button type="button" class="btn-ghost" id="copyBtn">📋 Copiar mi resultado</button>
+        <button type="button" class="btn-ghost" id="printBtn">🖨️ Guardar / Imprimir</button>
+        <button type="button" class="btn-ghost" id="resetBtn">↺ Reiniciar</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Creado por <a href="https://www.instagram.com/negociosenorden.ok/" target="_blank" rel="noopener noreferrer">FLOR | Negocios en Orden</a> ·
+        <a href="https://beacons.ai/negociosenorden.ok" target="_blank" rel="noopener noreferrer">beacons.ai/negociosenorden.ok</a>
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">¡Copiado!</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5492615106323";
+    const STORAGE_KEY = "negocios_en_orden_quiz_v2";
+
+    const STATUS_LABELS = {
+      0: "Desorden total",
+      1: "Orden a medias",
+      2: "En orden"
+    };
+
+    const PILLARS = [
+      { id: "numeros", name: "Números y Finanzas", tip: "separar tus cuentas personales de las del negocio y registrar ingresos, gastos y ganancia real en un solo lugar." },
+      { id: "pedidos", name: "Pedidos, Stock y Cobros", tip: "centralizar pedidos, stock y cobranzas para dejar de depender de chats sueltos, papelitos y memoria." },
+      { id: "clientes", name: "Clientes y Seguimiento", tip: "armar una base ordenada de clientes y procesos ágiles de respuesta para no perder ventas ni recompra." },
+      { id: "tiempo", name: "Tiempo y Digitalización", tip: "sumar herramientas simples (sistemas o IA) que te liberen horas de trabajo manual todas las semanas." }
+    ];
+
+    const radios = Array.from(document.querySelectorAll('input[type="radio"]'));
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+    const validationMsg = document.getElementById("validationMsg");
+    const showResultBtn = document.getElementById("showResultBtn");
+    const resultCard = document.getElementById("resultCard");
+    const scoreRing = document.getElementById("scoreRing");
+    const scoreNumber = document.getElementById("scoreNumber");
+    const resultKicker = document.getElementById("resultKicker");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDesc = document.getElementById("resultDesc");
+    const breakdownBars = document.getElementById("breakdownBars");
+    const priorityBox = document.getElementById("priorityBox");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const printBtn = document.getElementById("printBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function getAnswers() {
+      const answers = {};
+      let answeredCount = 0;
+      let score = 0;
+      PILLARS.forEach((p) => {
+        const checked = document.querySelector(`input[name="${p.id}"]:checked`);
+        if (checked) {
+          const val = Number(checked.value);
+          answers[p.id] = val;
+          answeredCount++;
+          score += val;
+        } else {
+          answers[p.id] = null;
+        }
+      });
+      return { answers, answeredCount, score };
+    }
+
+    function getDiagnosis(score) {
+      const pct = Math.round((score / 8) * 100);
+      if (score <= 2) {
+        return {
+          pct,
+          level: "low",
+          kicker: `Nivel 1 · ${pct}% de orden`,
+          title: 'Modo "Apagando Incendios"',
+          desc: "Hoy vendés a pulmón y el negocio depende casi por completo de tu cabeza y tu energía. La buena noticia: ordenando 1 o 2 procesos clave vas a sentir alivio desde la primera semana."
+        };
+      }
+      if (score <= 5) {
+        return {
+          pct,
+          level: "mid",
+          kicker: `Nivel 2 · ${pct}% de orden`,
+          title: "En Camino al Orden",
+          desc: "Ya tenés bases armadas y eso vale muchísimo, pero todavía perdés horas valiosas en tareas manuales o controles a medias. Digitalizar lo clave te va a devolver tiempo real."
+        };
+      }
+      return {
+        pct,
+        level: "high",
+        kicker: `Nivel 3 · ${pct}% de orden`,
+        title: "Negocio en Orden ✨",
+        desc: "¡Excelente base! Tenés claridad operativa y hábitos sólidos. Estás lista para automatizar tareas, escalar tus ventas y usar sistemas o IA a tu favor."
+      };
+    }
+
+    function updateUI() {
+      const { answers, answeredCount } = getAnswers();
+
+      // Style selected radio options
+      radios.forEach((r) => {
+        const label = r.closest(".option-item");
+        label.classList.remove("selected-0", "selected-1", "selected-2");
+        if (r.checked) {
+          label.classList.add(`selected-${r.value}`);
+        }
+      });
+
+      // Pillar badges & clear validation highlight
+      PILLARS.forEach((p) => {
+        const val = answers[p.id];
+        const badge = document.getElementById(`badge-${p.id}`);
+        const section = document.getElementById(`section-${p.id}`);
+        badge.className = "pillar-badge";
+        if (val !== null) {
+          badge.textContent = STATUS_LABELS[val];
+          badge.classList.add(`answered-${val}`);
+          section.classList.remove("needs-answer");
+        } else {
+          badge.textContent = "Pendiente";
+        }
+      });
+
+      if (answeredCount === PILLARS.length) {
+        validationMsg.classList.remove("visible");
+      }
+
+      // Top bar progress
+      const pct = Math.round((answeredCount / PILLARS.length) * 100);
+      progressFill.style.width = pct + "%";
+      progressLabel.textContent = `${answeredCount} / ${PILLARS.length}`;
+
+      // Save to localStorage
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      } catch (e) {}
+
+      // Keep result updated live once shown
+      if (!resultCard.hidden && answeredCount === PILLARS.length) {
+        renderResult();
+      }
+    }
+
+    function buildSummaryText(answers, diag, urgentPillars) {
+      const lines = [
+        `¡Hola Flor! Hice el autodiagnóstico de Negocios en Orden y me dio ${diag.pct}% de orden (${diag.title}).`,
+        ...PILLARS.map((p) => `• ${p.name}: ${STATUS_LABELS[answers[p.id]]}`)
+      ];
+      if (urgentPillars.length > 0) {
+        const names = urgentPillars.map((p) => p.name).join(" y ");
+        lines.push(`Donde más necesito orden hoy es en: ${names}. ¡Quiero saber cómo podemos ordenarlo!`);
+      } else {
+        lines.push("¡Quiero llevar mi negocio al siguiente nivel con sistemas o automatización!");
+      }
+      return lines.join("\n");
+    }
+
+    function renderResult() {
+      const { answers, answeredCount, score } = getAnswers();
+      if (answeredCount < PILLARS.length) {
+        validationMsg.classList.add("visible");
+        const firstMissing = PILLARS.find((p) => answers[p.id] === null);
+        if (firstMissing) {
+          const sec = document.getElementById(`section-${firstMissing.id}`);
+          sec.classList.add("needs-answer");
+          sec.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      const diag = getDiagnosis(score);
+
+      scoreNumber.textContent = `${diag.pct}%`;
+      scoreRing.className = "score-ring" + (diag.level === "mid" ? " level-mid" : diag.level === "high" ? " level-high" : "");
+      resultKicker.textContent = diag.kicker;
+      resultTitle.textContent = diag.title;
+      resultDesc.textContent = diag.desc;
+
+      // Breakdown bars
+      breakdownBars.innerHTML = PILLARS.map((p) => {
+        const val = answers[p.id];
+        const width = val === 0 ? 15 : val === 1 ? 55 : 100;
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${p.name}</span>
+              <span class="status-tag s${val}">${STATUS_LABELS[val]}</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-val s${val}" style="width: ${width}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Find weakest pillar(s)
+      const minVal = Math.min(...PILLARS.map((p) => answers[p.id]));
+      const urgentPillars = minVal === 2 ? [] : PILLARS.filter((p) => answers[p.id] === minVal);
+
+      if (urgentPillars.length === 0) {
+        priorityBox.innerHTML = `<strong>Tu próximo paso ideal:</strong> ¡Tenés las 4 áreas en orden! Ya estás lista para automatizar tareas, potenciar tu negocio con IA o escalar con sistemas a medida.`;
+      } else if (urgentPillars.length === 1) {
+        const p = urgentPillars[0];
+        priorityBox.innerHTML = `<strong>Tu prioridad #1 hoy es ${p.name} (${STATUS_LABELS[minVal]}):</strong> te conviene ${p.tip}`;
+      } else {
+        const names = urgentPillars.map((p) => p.name).join(", ");
+        priorityBox.innerHTML = `<strong>Tus focos urgentes hoy (${STATUS_LABELS[minVal]}):</strong> ${names}. Empezá eligiendo solo uno — por ejemplo <strong>${urgentPillars[0].name}</strong>: ${urgentPillars[0].tip}`;
+      }
+
+      // WhatsApp pre-filled message
+      const message = buildSummaryText(answers, diag, urgentPillars);
+      whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      whatsappBtn.dataset.summary = message;
+
+      resultCard.hidden = false;
+      resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Events
+    radios.forEach((r) => r.addEventListener("change", updateUI));
+    showResultBtn.addEventListener("click", renderResult);
+
+    copyBtn.addEventListener("click", async () => {
+      const text = whatsappBtn.dataset.summary || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("¡Resultado copiado para pegar en Instagram o WhatsApp!");
+      } catch (e) {
+        showToast("No se pudo copiar automáticamente");
+      }
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+
+    resetBtn.addEventListener("click", () => {
+      radios.forEach((r) => (r.checked = false));
+      resultCard.hidden = true;
+      validationMsg.classList.remove("visible");
+      updateUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Autodiagnóstico reiniciado");
+    });
+
+    // Restore saved answers
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (saved && typeof saved === "object") {
+        PILLARS.forEach((p) => {
+          if (saved[p.id] !== null && saved[p.id] !== undefined) {
+            const input = document.querySelector(`input[name="${p.id}"][value="${saved[p.id]}"]`);
+            if (input) input.checked = true;
+          }
+        });
+      }
+    } catch (e) {}
+
+    updateUI();
+  </script>
+</body>
+</html>
